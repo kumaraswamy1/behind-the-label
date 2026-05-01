@@ -12,7 +12,7 @@ export default defineConfig({
         host: true,
         proxy: {
             '/off-api': {
-                target: 'https://us.openfoodfacts.org',
+                target: 'https://world.openfoodfacts.org',
                 changeOrigin: true,
                 rewrite: (path) => path.replace(/^\/off-api/, '')
             }

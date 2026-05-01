@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/off-api/:match*",
-      "destination": "https://us.openfoodfacts.org/:match*"
+      "destination": "https://world.openfoodfacts.org/:match*"
     }
   ]
 }

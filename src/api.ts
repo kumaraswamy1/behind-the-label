@@ -195,6 +195,14 @@ export async function searchProducts(
         throw new Error(`Search failed: ${res.status}`);
     }
 
+    const contentType = res.headers.get("content-type");
+    if (!contentType || !contentType.includes("application/json")) {
+        const text = await res.text();
+        console.error("API returned non-JSON response:", text.substring(0, 200));
+        toast.error("The food database is currently overloaded. Please try again later.");
+        throw new Error("API returned non-JSON response");
+    }
+
     const data: OFFSearchResponse = await res.json();
     const products = data.products ?? [];
     setSearchCache(key, products);
@@ -230,6 +238,14 @@ export async function fetchProduct(barcode: string): Promise<Product> {
     if (!res.ok) {
         toast.error(`Failed to fetch product (HTTP ${res.status}).`);
         throw new Error(`Product fetch failed: ${res.status}`);
+    }
+
+    const contentType = res.headers.get("content-type");
+    if (!contentType || !contentType.includes("application/json")) {
+        const text = await res.text();
+        console.error("API returned non-JSON response:", text.substring(0, 200));
+        toast.error("The food database is currently overloaded. Please try again later.");
+        throw new Error("API returned non-JSON response");
     }
 
     const data: OFFProductResponse = await res.json();
