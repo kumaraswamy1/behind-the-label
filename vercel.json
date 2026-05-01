@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/off-api/:match*",
+      "destination": "https://us.openfoodfacts.org/:match*"
+    }
+  ]
+}

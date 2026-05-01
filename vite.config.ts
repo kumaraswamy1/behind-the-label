@@ -8,4 +8,14 @@ export default defineConfig({
         environment: "jsdom",
         setupFiles: "./vitest.setup.ts",
     },
+    server: {
+        host: true,
+        proxy: {
+            '/off-api': {
+                target: 'https://us.openfoodfacts.org',
+                changeOrigin: true,
+                rewrite: (path) => path.replace(/^\/off-api/, '')
+            }
+        }
+    }
 } as any);
