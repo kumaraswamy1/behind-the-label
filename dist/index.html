@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary meta -->
+  <title>BehindTheLabel — Nutrition Label Comparison</title>
+  <meta name="description"
+    content="BehindTheLabel lets you scan, search, and compare nutrition labels side-by-side. The truth in every bite." />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BehindTheLabel" />
+  <meta property="og:title" content="BehindTheLabel — The truth in every bite." />
+  <meta property="og:description" content="Compare nutrition labels side-by-side with BehindTheLabel." />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="BehindTheLabel — The truth in every bite." />
+  <meta name="twitter:description" content="Compare nutrition labels side-by-side with BehindTheLabel." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!--
+      Anti-FOUC: apply persisted theme class before React hydrates.
+      Also migrates the old "nutricompare-store" key → "labelcheck-store".
+    -->
+  <script>
+    try {
+      // ── Migration: copy old store key to new key ─────────────────
+      const OLD_KEY = "labelcheck-store";
+      const NEW_KEY = "behindthelabel-store";
+      if (localStorage.getItem(OLD_KEY) && !localStorage.getItem(NEW_KEY)) {
+        localStorage.setItem(NEW_KEY, localStorage.getItem(OLD_KEY));
+        // keep old key intact so users aren't surprised
+      }
+      // ── Apply persisted theme ─────────────────────────────────────
+      const stored = JSON.parse(localStorage.getItem(NEW_KEY) || "{}");
+      const theme = stored?.state?.theme ?? "dark";
+      document.documentElement.classList.toggle("dark", theme === "dark");
+    } catch { /* noop */ }
+  </script>
+  <script type="module" crossorigin src="/assets/index-Lc3PetKM.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BZs76fQ0.css">
+</head>
+
+<body class="antialiased min-h-screen overflow-x-hidden">
+  <div id="root"></div>
+</body>
+
+</html>
