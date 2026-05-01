@@ -166,7 +166,7 @@ export async function searchProducts(
 
     recordSearchRequest();
 
-    const url = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(
+    const url = `https://us.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(
         key
     )}&search_simple=1&action=process&json=1&page_size=6`;
 
@@ -207,7 +207,7 @@ export async function fetchProduct(barcode: string): Promise<Product> {
     const cached = getProductCache<Product>(barcode);
     if (cached) return cached;
 
-    const url = `https://world.openfoodfacts.org/api/v0/product/${barcode}.json`;
+    const url = `https://us.openfoodfacts.org/api/v0/product/${barcode}.json`;
     const res = await fetchWithRetry(url, {
         headers: { "User-Agent": USER_AGENT },
     });
