@@ -55,6 +55,7 @@ export type AdditiveTier = "info" | "warn";
 export interface AdditiveLabel {
     name: string;
     tier: AdditiveTier;
+    description?: string;
 }
 
 /**
@@ -64,33 +65,40 @@ export interface AdditiveLabel {
  */
 export const ADDITIVE_LABELS: Record<string, AdditiveLabel> = {
     // ── Artificial colours (azo dyes) ───────────────
-    "en:e102": { name: "Tartrazine (E102)", tier: "warn" },
-    "en:e104": { name: "Quinoline Yellow (E104)", tier: "warn" },
-    "en:e110": { name: "Sunset Yellow (E110)", tier: "warn" },
-    "en:e122": { name: "Carmoisine (E122)", tier: "warn" },
-    "en:e124": { name: "Ponceau 4R (E124)", tier: "warn" },
-    "en:e129": { name: "Allura Red (E129)", tier: "warn" },
+    "en:e102": { name: "Tartrazine (E102)", tier: "warn", description: "Artificial yellow dye. May cause allergic reactions in some individuals." },
+    "en:e104": { name: "Quinoline Yellow (E104)", tier: "warn", description: "Synthetic yellow food dye." },
+    "en:e110": { name: "Sunset Yellow (E110)", tier: "warn", description: "Synthetic yellow/orange dye." },
+    "en:e122": { name: "Carmoisine (E122)", tier: "warn", description: "Synthetic red dye." },
+    "en:e124": { name: "Ponceau 4R (E124)", tier: "warn", description: "Synthetic red dye." },
+    "en:e129": { name: "Allura Red (E129)", tier: "warn", description: "Synthetic red dye." },
     // ── Artificial sweeteners ───────────────────────
-    "en:e950": { name: "Acesulfame K (E950)", tier: "warn" },
-    "en:e951": { name: "Aspartame (E951)", tier: "warn" },
-    "en:e952": { name: "Cyclamate (E952)", tier: "warn" },
-    "en:e954": { name: "Saccharin (E954)", tier: "warn" },
-    "en:e955": { name: "Sucralose (E955)", tier: "warn" },
-    "en:e961": { name: "Neotame (E961)", tier: "warn" },
+    "en:e950": { name: "Acesulfame K (E950)", tier: "warn", description: "Calorie-free artificial sweetener, 200x sweeter than sugar." },
+    "en:e951": { name: "Aspartame (E951)", tier: "warn", description: "Artificial non-saccharide sweetener. Contains phenylalanine." },
+    "en:e952": { name: "Cyclamate (E952)", tier: "warn", description: "Artificial sweetener, often banned in some countries." },
+    "en:e954": { name: "Saccharin (E954)", tier: "warn", description: "One of the oldest artificial sweeteners." },
+    "en:e955": { name: "Sucralose (E955)", tier: "warn", description: "Artificial sweetener made from sugar (Splenda)." },
+    "en:e961": { name: "Neotame (E961)", tier: "warn", description: "Artificial sweetener, structurally similar to aspartame." },
     // ── Preservatives ───────────────────────────────
-    "en:e249": { name: "Potassium Nitrite (E249)", tier: "warn" },
-    "en:e250": { name: "Sodium Nitrite (E250)", tier: "warn" },
-    "en:e251": { name: "Sodium Nitrate (E251)", tier: "warn" },
-    "en:e252": { name: "Potassium Nitrate (E252)", tier: "warn" },
-    "en:e210": { name: "Benzoic Acid (E210)", tier: "warn" },
-    "en:e211": { name: "Sodium Benzoate (E211)", tier: "warn" },
+    "en:e249": { name: "Potassium Nitrite (E249)", tier: "warn", description: "Preservative used in cured meats to prevent botulism." },
+    "en:e250": { name: "Sodium Nitrite (E250)", tier: "warn", description: "Preservative for meats. Can form carcinogenic nitrosamines when cooked at high heat." },
+    "en:e251": { name: "Sodium Nitrate (E251)", tier: "warn", description: "Preservative used in meats and cheeses." },
+    "en:e252": { name: "Potassium Nitrate (E252)", tier: "warn", description: "Preservative and colour fixative in meats." },
+    "en:e210": { name: "Benzoic Acid (E210)", tier: "warn", description: "Preservative that prevents the growth of microbes." },
+    "en:e211": { name: "Sodium Benzoate (E211)", tier: "warn", description: "Common preservative in acidic foods and drinks." },
     // ── Flavour enhancers ───────────────────────────
-    "en:e621": { name: "MSG (E621)", tier: "warn" },
-    "en:e627": { name: "Disodium Guanylate (E627)", tier: "info" },
-    "en:e631": { name: "Disodium Inosinate (E631)", tier: "info" },
+    "en:e621": { name: "MSG (E621)", tier: "warn", description: "Monosodium glutamate. Enhances umami flavour." },
+    "en:e627": { name: "Disodium Guanylate (E627)", tier: "info", description: "Flavour enhancer often used with MSG." },
+    "en:e631": { name: "Disodium Inosinate (E631)", tier: "info", description: "Flavour enhancer often used with MSG." },
+    // ── Emulsifiers & Thickeners ────────────────────
+    "en:e322": { name: "Lecithin (E322)", tier: "info", description: "Emulsifier typically derived from soy, sunflower, or egg." },
+    "en:e412": { name: "Guar Gum (E412)", tier: "info", description: "Thickening agent extracted from guar beans." },
+    "en:e415": { name: "Xanthan Gum (E415)", tier: "info", description: "Thickening agent produced by bacterial fermentation." },
+    "en:e471": { name: "Mono- and diglycerides (E471)", tier: "info", description: "Emulsifier used to blend water and oil." },
     // ── Other ───────────────────────────────────────
-    "en:e407": { name: "Carrageenan (E407)", tier: "warn" },
-    "en:e171": { name: "Titanium Dioxide (E171)", tier: "warn" },
+    "en:e407": { name: "Carrageenan (E407)", tier: "warn", description: "Thickening agent from seaweed. May cause digestive inflammation in some." },
+    "en:e171": { name: "Titanium Dioxide (E171)", tier: "warn", description: "White food colouring. Banned in the EU due to genotoxicity concerns." },
+    "en:e330": { name: "Citric Acid (E330)", tier: "info", description: "Natural preservative and flavouring (sour taste)." },
+    "en:e300": { name: "Vitamin C (E300)", tier: "info", description: "Ascorbic acid. Used as an antioxidant preservative." },
 };
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────

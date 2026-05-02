@@ -14,15 +14,23 @@ interface IngredientAnalysisProps {
 
 // ─── Small reusable atoms ─────────────────────────────────────────────────────
 
-function Tag({ label, icon, sentiment }: { label: string; icon: string; sentiment: Sentiment }) {
+function Tag({ label, icon, sentiment, description }: { label: string; icon: string; sentiment: Sentiment; description?: string }) {
     const cls = sentimentClasses(sentiment);
     return (
-        <span
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border ${cls.bg} ${cls.text} ${cls.border}`}
-        >
-            <span aria-hidden="true">{icon}</span>
-            {label}
-        </span>
+        <div className="flex flex-col gap-1 w-full sm:w-auto">
+            <span
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border w-fit ${cls.bg} ${cls.text} ${cls.border}`}
+                title={description}
+            >
+                <span aria-hidden="true">{icon}</span>
+                {label}
+            </span>
+            {description && (
+                <span className="text-[10px] leading-tight text-gray-500 dark:text-gray-400 pl-1 max-w-[220px]">
+                    {description}
+                </span>
+            )}
+        </div>
     );
 }
 
@@ -90,7 +98,7 @@ function ProductColumn({ product }: { product: Product }) {
             <div>
                 <SectionLabel>Additives</SectionLabel>
                 {hasAdditives ? (
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-col gap-3">
                         {analysis.additivesTags.map((tag) => {
                             const known = ADDITIVE_LABELS[tag];
                             if (known) {
@@ -100,6 +108,7 @@ function ProductColumn({ product }: { product: Product }) {
                                         icon={known.tier === "warn" ? "⚠️" : "ℹ️"}
                                         label={known.name}
                                         sentiment={known.tier === "warn" ? "warn" : "unknown"}
+                                        description={known.description}
                                     />
                                 );
                             }
