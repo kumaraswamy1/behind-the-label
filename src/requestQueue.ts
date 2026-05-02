@@ -3,7 +3,7 @@
    ───────────────────────────────────────────── */
 
 const WINDOW_MS = 60_000; // 1 minute
-const MAX_SEARCH_REQ = 10;
+const MAX_SEARCH_REQ = 30;
 
 const timestamps: number[] = [];
 

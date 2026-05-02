@@ -57,6 +57,16 @@ export default function ProductCard({ product, onRemove, onClick }: ProductCardP
                 novaGroup={product.nova_group}
             />
 
+            {/* View Details Hint */}
+            <div className="mt-auto pt-1 flex justify-center">
+                <span className="text-[10px] font-medium text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-900/30 px-2.5 py-1 rounded-full flex items-center gap-1 opacity-80 group-hover:opacity-100 transition-opacity">
+                    <span>View full details</span>
+                    <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                </span>
+            </div>
+
             {/* Remove button — floating badge, always visible on mobile */}
             <button
                 onClick={(e) => {

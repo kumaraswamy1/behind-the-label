@@ -32,7 +32,7 @@ export default function SearchBox({ onSelect, disabled, externalQuery, onDropdow
     const fetchingBarcodeRef = useRef<string | null>(null);
 
     const addSearchTerm = useAppStore((s) => s.addSearchTerm);
-    const debouncedQuery = useDebounce(query, 300);
+    const debouncedQuery = useDebounce(query, 600);
     const inputRef = useRef<HTMLInputElement>(null);
     const listboxRef = useRef<HTMLUListElement>(null);
     const listboxId = "search-listbox";

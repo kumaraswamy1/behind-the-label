@@ -44,15 +44,9 @@ export default function BarcodeScannerModal({
                     if (mountedRef.current) setScanning(false);
 
                     toast.loading("Fetching product…", { id: "barcode-fetch" });
+                    let product: Product;
                     try {
-                        const product = await fetchProduct(decodedText);
-                        toast.success(`Found: ${product.product_name}`, {
-                            id: "barcode-fetch",
-                        });
-                        if (mountedRef.current) {
-                            onProduct(product);
-                            onClose();
-                        }
+                        product = await fetchProduct(decodedText);
                     } catch {
                         toast.error("Product not found for that barcode.", {
                             id: "barcode-fetch",
@@ -71,6 +65,16 @@ export default function BarcodeScannerModal({
                         } catch {
                             /* camera issues */
                         }
+                        return; // exit early
+                    }
+
+                    // If we made it here, fetch succeeded!
+                    toast.success(`Found: ${product.product_name}`, {
+                        id: "barcode-fetch",
+                    });
+                    if (mountedRef.current) {
+                        onProduct(product);
+                        onClose();
                     }
                 },
                 () => {
